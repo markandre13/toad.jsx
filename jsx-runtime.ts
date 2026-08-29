@@ -17,10 +17,24 @@
  */
 
 import type * as csstype from "csstype"
-import { type ClassComponent, type FunctionComponent, type ParamBase } from "./src/shared"
-import { effect } from "./jsx-runtime"
-export * from "./src/solid-runtime"
-export * from "./src/rxcore"
+
+// TODO:
+// all the reactivity stuff is in toad.js. but to implement this file it is needed.
+// the proper fix would be to either move toad.js' signals into a separate package,
+// e.g. toad.signal or move toad.jsx into toad.js.
+// for now i let toad.js set a callback function in toad.jsx
+let effectHandler: ((fn: (prev?: any) => any, init?: any) => void) | undefined
+export function setEffectHandler<T>(fn: (fn: (prev?: T) => T, init?: T) => void) {
+    effectHandler = fn
+}
+
+export function effect<T>(fn: (prev?: T) => T, init?: T): void {
+    if (effectHandler) {
+        effectHandler(fn, init)
+    } else {
+        fn(init)
+    }
+}
 
 export namespace JSX {
     // solid/dom-expressions/
@@ -2939,6 +2953,11 @@ export class Fragment extends Array<Element | Text> {
         }
     }
 }
+
+export interface ParamBase extends Record<string, any> { children?: (HTMLElement | SVGSVGElement)[] }
+export type ClassComponent<P extends ParamBase> = { new(props: P): HTMLElement | SVGSVGElement }
+export type FunctionComponent<P extends ParamBase> = { (props: P): HTMLElement | SVGSVGElement }
+export type MountableElement = Element | Document | ShadowRoot | DocumentFragment | Node
 
 // https://reactjs.org/blog/2020/09/22/introducing-the-new-jsx-transform.html
 export function jsx<P extends ParamBase>(nameOrConstructor: string | ClassComponent<P> | FunctionComponent<P>, props: P, _key?: string) {

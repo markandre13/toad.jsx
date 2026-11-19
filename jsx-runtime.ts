@@ -41,9 +41,9 @@ export namespace JSX {
     export interface ArrayElement extends Array<Element> { }
     export type Element = Node | ArrayElement | (string & {}) | number | boolean | null | undefined
 
-   export interface Ref<T = HTMLElement | SVGElement> {
-       current: T
-   }
+    export interface Ref<T = HTMLElement | SVGElement> {
+        current: T
+    }
 
     type SVGPreserveAspectRatioAlign =
         | "none"
@@ -60,6 +60,7 @@ export namespace JSX {
     type SVGPreserveAspectRatio = `${SVGPreserveAspectRatioAlign}${SVGPreserveAspectRatioMeetOrSlice}`
 
     export interface SVGProps extends HTMLElementProps {
+        style?: string | CSSProperties
         viewBox?: string
         width?: string | number
         height?: string | number
@@ -2866,6 +2867,7 @@ export namespace JSX {
         }
 
         use: {
+            style?: string | CSSProperties
             href?: string
             x?: string | number
             y?: string | number
@@ -3045,13 +3047,17 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 }
             } break
             case "style":
-                for (let [skey, svalue] of Object.entries(value as string)) {
-                    const regex = /[A-Z]/g
-                    skey = skey.replace(regex, (upperCase) => "-" + upperCase.toLowerCase())
-                    if (typeof svalue === "number") {
-                        svalue = `${svalue}`
+                if (typeof value === "string") {
+                    element.style = value
+                } else {
+                    for (let [skey, svalue] of Object.entries(value)) {
+                        const regex = /[A-Z]/g
+                        skey = skey.replace(regex, (upperCase) => "-" + upperCase.toLowerCase())
+                        if (typeof svalue === "number") {
+                            svalue = `${svalue}`
+                        }
+                        element.style.setProperty(skey, svalue as string)
                     }
-                    element.style.setProperty(skey, svalue as string)
                 }
                 break
             case "ref":
@@ -3159,6 +3165,9 @@ export function replaceChildren(parent: Element | JSX.Ref<Element>, content: JSX
     if (!(parent instanceof Element)) {
         parent = parent.current
     }
+    if (content === undefined) {
+        parent.replaceChildren()
+    } else
     if (Array.isArray(content)) {
         if (content.length === 1 && Array.isArray(content[0])) {
             parent.replaceChildren(...content[0] as any[])

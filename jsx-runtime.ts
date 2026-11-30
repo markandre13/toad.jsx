@@ -1094,7 +1094,7 @@ export namespace JSX {
         rel?: string
     }
 
-    interface HTMLLabelElementProps extends HTMLElementProps {
+    export interface HTMLLabelElementProps extends HTMLElementProps {
         htmlFor?: string
     }
 
@@ -2924,7 +2924,7 @@ export class Reference<T> {
 
 /**
  * return an object to write a reference to
- * 
+ *
   * @example
  * ```typescript
  * let div = makeRef()
@@ -3064,6 +3064,9 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 if (value !== undefined && "current" in value) {
                     value.current = element
                 }
+                break
+            case "htmlfor":
+                element.setAttribute("for", `${value}`)
                 break
             case "set":
                 Object.defineProperty(props.set!.object, props.set!.attribute, { value: element, writable: true })

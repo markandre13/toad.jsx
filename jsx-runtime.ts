@@ -3164,20 +3164,18 @@ export function createElement<P extends ParamBase>(nameOrConstructor: string | C
 
 export type HTMLElementProps = JSX.HTMLElementProps
 
-export function replaceChildren(parent: Element | JSX.Ref<Element>, content: JSX.Element) {
-    if (!(parent instanceof Element)) {
-        parent = parent.current
-    }
+export function replaceChildren(parent: Element | ShadowRoot | JSX.Ref<Element>, content: JSX.Element) {
+    const target: Element | ShadowRoot = parent instanceof Element || parent instanceof ShadowRoot ? parent : parent.current
     if (content === undefined) {
-        parent.replaceChildren()
+        target.replaceChildren()
     } else
     if (Array.isArray(content)) {
         if (content.length === 1 && Array.isArray(content[0])) {
-            parent.replaceChildren(...content[0] as any[])
+            target.replaceChildren(...content[0] as any[])
         } else {
-            parent.replaceChildren(...content as any[])
+            target.replaceChildren(...content as any[])
         }
     } else {
-        parent.replaceChildren(content as any)
+        target.replaceChildren(content as any)
     }
 }

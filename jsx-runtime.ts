@@ -2770,6 +2770,7 @@ export namespace JSX {
          * @see {@link }
          */
         line: {
+            ref?: Ref
             // SVG 5.12.2
             id?: string
 
@@ -2799,6 +2800,7 @@ export namespace JSX {
          * @see {@link }
          */
         rect: {
+            ref?: Ref
             x: string | number
             y: string | number
             width: string | number
@@ -2825,6 +2827,7 @@ export namespace JSX {
          * @see {@link }
          */
         circle: {
+            ref?: Ref
             cx: string | number
             cy: string | number
             r: string | number
@@ -2841,6 +2844,7 @@ export namespace JSX {
          * @see {@link }
          */
         text: {
+            ref?: Ref
             children?: any
             x: string | number
             y: string | number
@@ -2876,6 +2880,7 @@ export namespace JSX {
         }
 
         g: {
+            ref?: Ref
             children?: any
             transform?: string
             stroke?: string

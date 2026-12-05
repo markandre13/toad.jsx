@@ -68,10 +68,12 @@ export namespace JSX {
         transform?: string
     }
 
+    export type Reactive<T> = T | (() => T)
+
     export interface ToadProps {
         ref?: Ref
-        children?: Element | (() => JSX.Element)
-        classList?: { [k: string]: boolean | (() => boolean) | undefined } | undefined
+        children?: Reactive<Element>
+        classList?: { [k: string]: Reactive<boolean> | undefined } | undefined
         set?: Reference<any> // FIXME: we might be able to specify the exact type here
     }
 
@@ -87,7 +89,7 @@ export namespace JSX {
     // }
 
     // for the time being, we allow both
-    type ReactiveProperties<T> = { [K in keyof T]: T[K] | (() => T[K]) }
+    type ReactiveProperties<T> = { [K in keyof T]: Reactive<T[K]> }
     export type CSSProperties = ReactiveProperties<csstype.Properties<string | number>> | ReactiveProperties<csstype.PropertiesHyphen>
 
     // copy'n pasted Aria definitions from DefinitelyTyped/types/react/index.d.ts
@@ -838,7 +840,7 @@ export namespace JSX {
     // 3.2.2 Elements in the DOM
     export interface HTMLElementProps extends ElementProps, GlobalEventHandlerProps, AriaAttributes {
         // metadata attributes
-        title?: string | (() => string)
+        title?: Reactive<string>
         lang?: string
         translate?: boolean
         dir?: string

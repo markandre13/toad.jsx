@@ -1084,7 +1084,7 @@ export namespace JSX {
 
     interface HTMLFormElementProps extends HTMLElementProps {
         acceptCharset?: Reactive<string>
-        action?: string
+        action?: Reactive<string>
         autocomplete?: Reactive<string>
         enctype?: Reactive<string>
         encoding?: Reactive<string>

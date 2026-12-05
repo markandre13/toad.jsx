@@ -2972,7 +2972,7 @@ export class Fragment extends Array<Element | Text> {
     }
 }
 
-export interface ParamBase extends Record<string, any> { children?: (HTMLElement | SVGSVGElement)[] }
+export interface ParamBase extends Record<string, any> { children?: JSX.Reactive<JSX.Element> | JSX.Reactive<JSX.Element>[] }
 export type ClassComponent<P extends ParamBase> = { new(props: P): HTMLElement | SVGSVGElement }
 export type FunctionComponent<P extends ParamBase> = { (props: P): HTMLElement | SVGSVGElement }
 export type MountableElement = Element | Document | ShadowRoot | DocumentFragment | Node
@@ -3044,6 +3044,9 @@ function styleValue(name: string, value: unknown): string {
 
 export function setInitialProperties<P extends ParamBase>(element: HTMLElement | SVGElement, props?: P, namespaceName?: string) {
     if (props === null || props === undefined) return
+    if (props.children !== undefined && !Array.isArray(props.children)) {
+        props.children = [props.children] as P["children"]
+    }
     for (let [key, value] of Object.entries(props)) {
         switch (key.toLowerCase()) {
             case "children":
@@ -3137,8 +3140,9 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
         }
     }
     if (props.children !== undefined) {
-        if (props.children.length === 1 && typeof props.children[0] === "function") {
-            const fn = props.children[0] as Function
+        const children = props.children as Array<any>
+        if (children.length === 1 && typeof children[0] === "function") {
+            const fn = children[0] as Function
             let memo: any
             effect(() => {
                 let value = fn()
@@ -3154,7 +3158,7 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 }
             })
         } else {
-            appendChildren(element, props.children)
+            appendChildren(element, children)
         }
     }
 }

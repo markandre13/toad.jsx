@@ -25,6 +25,20 @@ describe("HTML", () => {
             `<h4 title="Hi">Hello</h4>`
         ).innerHTML)
     })
+    it("property = undefined", () => {
+        expect(render(
+            <div title={undefined} />
+        ).innerHTML).toBe(render(
+            `<div/>`
+        ).innerHTML)
+    })
+    it("property = null", () => {
+        expect(render(
+            <div title={null as any} />
+        ).innerHTML).toBe(render(
+            `<div/>`
+        ).innerHTML)
+    })
 })
 
 describe("reactivity", () => {

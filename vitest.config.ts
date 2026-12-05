@@ -14,6 +14,9 @@ export default defineConfig({
             headless: true,
             provider: playwright(),
             instances: [{ browser: "chromium" }]
-        }
+        },
+        reporters: [
+            ['tree', { summary: false }]
+        ]
     }
 })

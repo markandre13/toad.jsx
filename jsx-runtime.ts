@@ -909,13 +909,13 @@ export namespace JSX {
         name?: Reactive<string>
         // http-equiv
         httpEquiv?: Reactive<
-        | "content-language"
-        | "content-type"
-        | "default-style"
-        | "refresh"
-        | "set-cookie"
-        | "x-ua-compatible"
-        | "content-security-policy"
+            | "content-language"
+            | "content-type"
+            | "default-style"
+            | "refresh"
+            | "set-cookie"
+            | "x-ua-compatible"
+            | "content-security-policy"
         >
         content?: Reactive<string>
         charset?: Reactive<string> // not part of the DOM?
@@ -3007,38 +3007,38 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
         switch (key.toLowerCase()) {
             case "children":
                 break
-            // TODO: deprecated?
-            case "action":
-                ; (element as any).setAction(value)
-                break
-            // TODO: deprecated?
-            case "model":
-                ; (element as any).setModel(value)
-                break
             case "class":
-                element.classList.add(value as string) // FIXME: value is whitespace separated list
+                if (typeof value === "string") {
+                    element.classList.add(value as string) // FIXME: value is whitespace separated list
+                } else {
+                    console.log(`class = ${value} of type ${valueToTypename(value)} not implemented`)
+                }
                 break
             case "classlist": {
                 for (let [name, flag] of Object.entries(value as string)) {
-                    if (typeof flag === "boolean") {
-                        if (flag) {
-                            element.classList.add(name)
-                        } else {
-                            element.classList.remove(name)
-                        }
-                        continue
-                    }
-                    if (typeof flag === "function") {
-                        effect(() => {
-                            if ((flag as Function)()) {
+                    switch (typeof flag) {
+                        case "boolean":
+                            if (flag) {
                                 element.classList.add(name)
                             } else {
                                 element.classList.remove(name)
                             }
-                        })
-                        continue
+                            break
+                        case "function":
+                            effect(() => {
+                                if ((flag as Function)()) {
+                                    element.classList.add(name)
+                                } else {
+                                    element.classList.remove(name)
+                                }
+                            })
+                            break
+                        case "undefined":
+                            element.classList.remove(name)
+                            break
+                        default:
+                            console.log(`classList.${name} = ${flag} of type ${valueToTypename(flag)} not implemented`)
                     }
-                    console.log(`classList flag of tpye ${typeof flag} not implemented`)
                 }
             } break
             case "style":
@@ -3070,24 +3070,38 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 if (key.substring(0, 2) === "on") {
                     element.addEventListener(key.substring(2), value as () => void)
                 } else {
-                    if (typeof value === "function") {
-                        let memo: any
-                        effect(() => {
-                            const v = value()
-                            if (v !== memo) {
-                                memo = v
-                                if (namespaceName === "http://www.w3.org/2000/svg") {
-                                    key = key.replace(/[A-Z]/g, (upperCase) => "-" + upperCase.toLowerCase())
+                    switch (typeof value) {
+                        case "function": {
+                            let memo: any
+                            effect(() => {
+                                const v = value()
+                                if (v !== memo) {
+                                    memo = v
+                                    if (namespaceName === "http://www.w3.org/2000/svg") {
+                                        key = key.replace(/[A-Z]/g, (upperCase) => "-" + upperCase.toLowerCase())
+                                    }
+                                    element.setAttributeNS(null, key, `${v}`)
                                 }
-                                element.setAttributeNS(null, key, `${v}`)
+                            })
+                        } break
+                        case "string":
+                        case "number":
+                        case "boolean":
+                            if (namespaceName === "http://www.w3.org/2000/svg") {
+                                key = key.replace(/[A-Z]/g, (upperCase) => "-" + upperCase.toLowerCase())
                             }
-                        })
-                    }
-                    if (typeof value === "string" || typeof value === "number" || typeof value === "boolean") {
-                        if (namespaceName === "http://www.w3.org/2000/svg") {
-                            key = key.replace(/[A-Z]/g, (upperCase) => "-" + upperCase.toLowerCase())
-                        }
-                        element.setAttributeNS(null, key, `${value}`)
+                            element.setAttributeNS(null, key, `${value}`)
+                            break
+                        case "object":
+                            if (value === null) {
+                                element.removeAttributeNS(null, key)
+                            }
+                            break
+                        case "undefined":
+                            element.removeAttributeNS(null, key)
+                            break
+                        default:
+                            console.log(`${valueToTypename(element)}.${key} = ${value} of type ${valueToTypename(value)} not implemented`)
                     }
                 }
         }
@@ -3160,18 +3174,39 @@ export function createElement<P extends ParamBase>(nameOrConstructor: string | C
 
 export type HTMLElementProps = JSX.HTMLElementProps
 
-export function replaceChildren(parent: Element | ShadowRoot | JSX.Ref<Element>, content: JSX.Element) {
+/**
+ * Replace all children of parent with element.
+ *
+ * Throws a "HierarchyRequestError" DOMException if the constraints of the node tree are violated.
+ * 
+ * @param parent 
+ * @param element 
+ */
+export function replaceChildren(parent: Element | ShadowRoot | JSX.Ref<Element>, element: JSX.Element) {
     const target: Element | ShadowRoot = parent instanceof Element || parent instanceof ShadowRoot ? parent : parent.current
-    if (content === undefined) {
+    if (element === undefined) {
         target.replaceChildren()
-    } else
-    if (Array.isArray(content)) {
-        if (content.length === 1 && Array.isArray(content[0])) {
-            target.replaceChildren(...content[0] as any[])
+    } else if (Array.isArray(element)) {
+        if (element.length === 1 && Array.isArray(element[0])) {
+            target.replaceChildren(...element[0] as any[])
         } else {
-            target.replaceChildren(...content as any[])
+            target.replaceChildren(...element as any[])
         }
     } else {
-        target.replaceChildren(content as any)
+        target.replaceChildren(element as any)
+    }
+}
+
+function valueToTypename(value: any): string {
+    if (value === undefined) {
+        return "undefined"
+    }
+    if (value === null) {
+        return "null"
+    }
+    if (typeof value === "object") {
+        return `class ${value.constructor.name}`
+    } else {
+        return typeof value
     }
 }

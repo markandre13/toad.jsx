@@ -4,6 +4,7 @@
     "description": "jsx for toad.js",
     "author": "Mark-André Hopf <mhopf@mark13.org>",
     "license": "AGPL-3.0",
+    "type": "module",
     "module": "jsx-runtime.js",
     "types": "jsx-runtime.d.ts",
     "exports": {
@@ -27,12 +28,16 @@
         "url": "git+https://github.com/markandre13/toad.jsx.git"
     },
     "scripts": {
-        "build": "tsc",
+        "build": "tsc -p tsconfig.build.json",
         "build:watch": "tsc -w",
+        "test": "vitest run",
+        "test:watch": "vitest",
         "update": "npx npm-check-updates -u && npm install"
     },
     "devDependencies": {
-        "typescript": "^7.0.2"
+        "@vitest/browser-playwright": "^5.1.2",
+        "typescript": "^7.0.2",
+        "vitest": "^5.1.2"
     },
     "dependencies": {
         "csstype": "^3.2.4"

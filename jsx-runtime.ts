@@ -61,11 +61,11 @@ export namespace JSX {
 
     export interface SVGProps extends HTMLElementProps {
         style?: string | CSSProperties
-        viewBox?: string
-        width?: string | number
-        height?: string | number
-        preserveAspectRatio?: SVGPreserveAspectRatio
-        transform?: string
+        viewBox?: Reactive<string>
+        width?: Reactive<string | number>
+        height?: Reactive<string | number>
+        preserveAspectRatio?: Reactive<SVGPreserveAspectRatio>
+        transform?: Reactive<string>
     }
 
     export type Reactive<T> = T | (() => T)
@@ -96,142 +96,142 @@ export namespace JSX {
     // All the WAI-ARIA 1.1 attributes from https://www.w3.org/TR/wai-aria-1.1/
     interface AriaAttributes {
         /** Identifies the currently active element when DOM focus is on a composite widget, textbox, group, or application. */
-        "aria-activedescendant"?: string
+        "aria-activedescendant"?: Reactive<string>
         /** Indicates whether assistive technologies will present all, or only parts of, the changed region based on the change notifications defined by the aria-relevant attribute. */
-        "aria-atomic"?: boolean | "false" | "true"
+        "aria-atomic"?: Reactive<boolean | "false" | "true">
         /**
          * Indicates whether inputting text could trigger display of one or more predictions of the user's intended value for an input and specifies how predictions would be
          * presented if they are made.
          */
-        "aria-autocomplete"?: "none" | "inline" | "list" | "both"
+        "aria-autocomplete"?: Reactive<"none" | "inline" | "list" | "both">
         /** Indicates an element is being modified and that assistive technologies MAY want to wait until the modifications are complete before exposing them to the user. */
-        "aria-busy"?: boolean | "false" | "true"
+        "aria-busy"?: Reactive<boolean | "false" | "true">
         /**
          * Indicates the current "checked" state of checkboxes, radio buttons, and other widgets.
          * @see aria-pressed @see aria-selected.
          */
-        "aria-checked"?: boolean | "false" | "mixed" | "true"
+        "aria-checked"?: Reactive<boolean | "false" | "mixed" | "true">
         /**
          * Defines the total number of columns in a table, grid, or treegrid.
          * @see aria-colindex.
          */
-        "aria-colcount"?: number
+        "aria-colcount"?: Reactive<number>
         /**
          * Defines an element's column index or position with respect to the total number of columns within a table, grid, or treegrid.
          * @see aria-colcount @see aria-colspan.
          */
-        "aria-colindex"?: number
+        "aria-colindex"?: Reactive<number>
         /**
          * Defines the number of columns spanned by a cell or gridcell within a table, grid, or treegrid.
          * @see aria-colindex @see aria-rowspan.
          */
-        "aria-colspan"?: number
+        "aria-colspan"?: Reactive<number>
         /**
          * Identifies the element (or elements) whose contents or presence are controlled by the current element.
          * @see aria-owns.
          */
-        "aria-controls"?: string
+        "aria-controls"?: Reactive<string>
         /** Indicates the element that represents the current item within a container or set of related elements. */
-        "aria-current"?: boolean | "false" | "true" | "page" | "step" | "location" | "date" | "time"
+        "aria-current"?: Reactive<boolean | "false" | "true" | "page" | "step" | "location" | "date" | "time">
         /**
          * Identifies the element (or elements) that describes the object.
          * @see aria-labelledby
          */
-        "aria-describedby"?: string
+        "aria-describedby"?: Reactive<string>
         /**
          * Identifies the element that provides a detailed, extended description for the object.
          * @see aria-describedby.
          */
-        "aria-details"?: string
+        "aria-details"?: Reactive<string>
         /**
          * Indicates that the element is perceivable but disabled, so it is not editable or otherwise operable.
          * @see aria-hidden @see aria-readonly.
          */
-        "aria-disabled"?: boolean | "false" | "true"
+        "aria-disabled"?: Reactive<boolean | "false" | "true">
         /**
          * Indicates what functions can be performed when a dragged object is released on the drop target.
          * @deprecated in ARIA 1.1
          */
-        "aria-dropeffect"?: "none" | "copy" | "execute" | "link" | "move" | "popup"
+        "aria-dropeffect"?: Reactive<"none" | "copy" | "execute" | "link" | "move" | "popup">
         /**
          * Identifies the element that provides an error message for the object.
          * @see aria-invalid @see aria-describedby.
          */
-        "aria-errormessage"?: string
+        "aria-errormessage"?: Reactive<string>
         /** Indicates whether the element, or another grouping element it controls, is currently expanded or collapsed. */
-        "aria-expanded"?: boolean | "false" | "true"
+        "aria-expanded"?: Reactive<boolean | "false" | "true">
         /**
          * Identifies the next element (or elements) in an alternate reading order of content which, at the user's discretion,
          * allows assistive technology to override the general default of reading in document source order.
          */
-        "aria-flowto"?: string
+        "aria-flowto"?: Reactive<string>
         /**
          * Indicates an element's "grabbed" state in a drag-and-drop operation.
          * @deprecated in ARIA 1.1
          */
-        "aria-grabbed"?: boolean | "false" | "true"
+        "aria-grabbed"?: Reactive<boolean | "false" | "true">
         /** Indicates the availability and type of interactive popup element, such as menu or dialog, that can be triggered by an element. */
-        "aria-haspopup"?: boolean | "false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog"
+        "aria-haspopup"?: Reactive<boolean | "false" | "true" | "menu" | "listbox" | "tree" | "grid" | "dialog">
         /**
          * Indicates whether the element is exposed to an accessibility API.
          * @see aria-disabled.
          */
-        "aria-hidden"?: boolean | "false" | "true"
+        "aria-hidden"?: Reactive<boolean | "false" | "true">
         /**
          * Indicates the entered value does not conform to the format expected by the application.
          * @see aria-errormessage.
          */
-        "aria-invalid"?: boolean | "false" | "true" | "grammar" | "spelling"
+        "aria-invalid"?: Reactive<boolean | "false" | "true" | "grammar" | "spelling">
         /** Indicates keyboard shortcuts that an author has implemented to activate or give focus to an element. */
-        "aria-keyshortcuts"?: string
+        "aria-keyshortcuts"?: Reactive<string>
         /**
          * Defines a string value that labels the current element.
          * @see aria-labelledby.
          */
-        "aria-label"?: string
+        "aria-label"?: Reactive<string>
         /**
          * Identifies the element (or elements) that labels the current element.
          * @see aria-describedby.
          */
-        "aria-labelledby"?: string
+        "aria-labelledby"?: Reactive<string>
         /** Defines the hierarchical level of an element within a structure. */
-        "aria-level"?: number
+        "aria-level"?: Reactive<number>
         /** Indicates that an element will be updated, and describes the types of updates the user agents, assistive technologies, and user can expect from the live region. */
-        "aria-live"?: "off" | "assertive" | "polite"
+        "aria-live"?: Reactive<"off" | "assertive" | "polite">
         /** Indicates whether an element is modal when displayed. */
-        "aria-modal"?: boolean | "false" | "true"
+        "aria-modal"?: Reactive<boolean | "false" | "true">
         /** Indicates whether a text box accepts multiple lines of input or only a single line. */
-        "aria-multiline"?: boolean | "false" | "true"
+        "aria-multiline"?: Reactive<boolean | "false" | "true">
         /** Indicates that the user may select more than one item from the current selectable descendants. */
-        "aria-multiselectable"?: boolean | "false" | "true"
+        "aria-multiselectable"?: Reactive<boolean | "false" | "true">
         /** Indicates whether the element's orientation is horizontal, vertical, or unknown/ambiguous. */
-        "aria-orientation"?: "horizontal" | "vertical"
+        "aria-orientation"?: Reactive<"horizontal" | "vertical">
         /**
          * Identifies an element (or elements) in order to define a visual, functional, or contextual parent/child relationship
          * between DOM elements where the DOM hierarchy cannot be used to represent the relationship.
          * @see aria-controls.
          */
-        "aria-owns"?: string
+        "aria-owns"?: Reactive<string>
         /**
          * Defines a short hint (a word or short phrase) intended to aid the user with data entry when the control has no value.
          * A hint could be a sample value or a brief description of the expected format.
          */
-        "aria-placeholder"?: string
+        "aria-placeholder"?: Reactive<string>
         /**
          * Defines an element's number or position in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.
          * @see aria-setsize.
          */
-        "aria-posinset"?: number
+        "aria-posinset"?: Reactive<number>
         /**
          * Indicates the current "pressed" state of toggle buttons.
          * @see aria-checked @see aria-selected.
          */
-        "aria-pressed"?: boolean | "false" | "mixed" | "true"
+        "aria-pressed"?: Reactive<boolean | "false" | "mixed" | "true">
         /**
          * Indicates that the element is not editable, but is otherwise operable.
          * @see aria-disabled.
          */
-        "aria-readonly"?: boolean | "false" | "true"
+        "aria-readonly"?: Reactive<boolean | "false" | "true">
         /**
          * Indicates what notifications the user agent will trigger when the accessibility tree within a live region is modified.
          * @see aria-atomic.
@@ -248,47 +248,47 @@ export namespace JSX {
         | "text additions"
         | "text removals"
         /** Indicates that user input is required on the element before a form may be submitted. */
-        "aria-required"?: boolean | "false" | "true"
+        "aria-required"?: Reactive<boolean | "false" | "true">
         /** Defines a human-readable, author-localized description for the role of an element. */
-        "aria-roledescription"?: string
+        "aria-roledescription"?: Reactive<string>
         /**
          * Defines the total number of rows in a table, grid, or treegrid.
          * @see aria-rowindex.
          */
-        "aria-rowcount"?: number
+        "aria-rowcount"?: Reactive<number>
         /**
          * Defines an element's row index or position with respect to the total number of rows within a table, grid, or treegrid.
          * @see aria-rowcount @see aria-rowspan.
          */
-        "aria-rowindex"?: number
+        "aria-rowindex"?: Reactive<number>
         /**
          * Defines the number of rows spanned by a cell or gridcell within a table, grid, or treegrid.
          * @see aria-rowindex @see aria-colspan.
          */
-        "aria-rowspan"?: number
+        "aria-rowspan"?: Reactive<number>
         /**
          * Indicates the current "selected" state of various widgets.
          * @see aria-checked @see aria-pressed.
          */
-        "aria-selected"?: boolean | "false" | "true"
+        "aria-selected"?: Reactive<boolean | "false" | "true">
         /**
          * Defines the number of items in the current set of listitems or treeitems. Not required if all elements in the set are present in the DOM.
          * @see aria-posinset.
          */
-        "aria-setsize"?: number
+        "aria-setsize"?: Reactive<number>
         /** Indicates if items in a table or grid are sorted in ascending or descending order. */
-        "aria-sort"?: "none" | "ascending" | "descending" | "other"
+        "aria-sort"?: Reactive<"none" | "ascending" | "descending" | "other">
         /** Defines the maximum allowed value for a range widget. */
-        "aria-valuemax"?: number
+        "aria-valuemax"?: Reactive<number>
         /** Defines the minimum allowed value for a range widget. */
-        "aria-valuemin"?: number
+        "aria-valuemin"?: Reactive<number>
         /**
          * Defines the current value for a range widget.
          * @see aria-valuetext.
          */
-        "aria-valuenow"?: number
+        "aria-valuenow"?: Reactive<number>
         /** Defines the human readable text alternative of aria-valuenow for a range widget. */
-        "aria-valuetext"?: string
+        "aria-valuetext"?: Reactive<string>
     }
 
     // All the WAI-ARIA 1.1 role attribute values from https://www.w3.org/TR/wai-aria-1.1/#role_definitions
@@ -377,10 +377,10 @@ export namespace JSX {
 
     // 4.9 Element
     interface ElementProps extends ToadProps {
-        id?: string
+        id?: Reactive<string>
         class?: string
         // classList
-        slot?: string
+        slot?: Reactive<string>
 
         // dataset
     }
@@ -840,259 +840,259 @@ export namespace JSX {
     export interface HTMLElementProps extends ElementProps, GlobalEventHandlerProps, AriaAttributes {
         // metadata attributes
         title?: Reactive<string>
-        lang?: string
-        translate?: boolean
-        dir?: string
+        lang?: Reactive<string>
+        translate?: Reactive<boolean>
+        dir?: Reactive<string>
 
         // user interaction
-        hidden?: boolean
-        accessKey?: string
-        accessKeyLabel?: string
-        draggable?: boolean
-        spellcheck?: boolean
-        autocapitalize?: string
+        hidden?: Reactive<boolean>
+        accessKey?: Reactive<string>
+        accessKeyLabel?: Reactive<string>
+        draggable?: Reactive<boolean>
+        spellcheck?: Reactive<boolean>
+        autocapitalize?: Reactive<string>
 
         // FIXME: 3.2.6 Global Attributes missing
-        autofocus?: boolean
-        contentEditable?: boolean | "inherit"
-        enterkeyhint?: "enter" | "done" | "go" | "next" | "previous" | "search" | "send"
+        autofocus?: Reactive<boolean>
+        contentEditable?: Reactive<boolean | "inherit">
+        enterkeyhint?: Reactive<"enter" | "done" | "go" | "next" | "previous" | "search" | "send">
         /**
          * Hints at the type of data that might be entered by the user while editing the element or its contents
          * @see https://html.spec.whatwg.org/multipage/interaction.html#input-modalities:-the-inputmode-attribute
          */
-        inputMode?: "none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search"
-        is?: string
-        itemID?: string
-        itemRef?: string
-        itemScope?: string
-        itemtype?: string
+        inputMode?: Reactive<"none" | "text" | "tel" | "url" | "email" | "numeric" | "decimal" | "search">
+        is?: Reactive<string>
+        itemID?: Reactive<string>
+        itemRef?: Reactive<string>
+        itemScope?: Reactive<string>
+        itemtype?: Reactive<string>
         // nonce
         style?: string | CSSProperties
-        tabIndex?: number
+        tabIndex?: Reactive<number>
 
         // WAI-ARIA
-        role?: AriaRole
+        role?: Reactive<AriaRole>
 
         // RDFa Attributes
-        about?: string
-        datatype?: string
-        inlist?: any
-        prefix?: string
-        property?: string
-        resource?: string
-        typeof?: string
-        vocab?: string
+        about?: Reactive<string>
+        datatype?: Reactive<string>
+        prefix?: Reactive<string>
+        property?: Reactive<string>
+        resource?: Reactive<string>
+        typeof?: Reactive<string>
+        vocab?: Reactive<string>
     }
 
     interface HTMLBaseElementProps extends HTMLElementProps {
-        href?: string
-        target?: string
+        href?: Reactive<string>
+        target?: Reactive<string>
     }
 
     interface HTMLLinkElementProps extends HTMLElementProps {
-        href?: string
-        crossOrigin?: string
-        rel?: string
-        as?: string
+        href?: Reactive<string>
+        crossOrigin?: Reactive<string>
+        rel?: Reactive<string>
+        as?: Reactive<string>
         // relList
-        media?: string
-        integrity?: string
-        hreflang?: string
-        type?: string
+        media?: Reactive<string>
+        integrity?: Reactive<string>
+        hreflang?: Reactive<string>
+        type?: Reactive<string>
         // sizes
-        imageSrcset?: string
-        imageSizes?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
-        disabled?: boolean
+        imageSrcset?: Reactive<string>
+        imageSizes?: Reactive<string>
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
+        disabled?: Reactive<boolean>
     }
 
     interface HTMLMetaElementProps extends HTMLElementProps {
-        name?: string
+        name?: Reactive<string>
         // http-equiv
-        httpEquiv?:
-        | "content-languagle"
+        httpEquiv?: Reactive<
+        | "content-language"
         | "content-type"
         | "default-style"
         | "refresh"
         | "set-cookie"
         | "x-ua-compatible"
         | "content-security-policy"
-        content?: string
-        charset?: string // not part of the DOM?
+        >
+        content?: Reactive<string>
+        charset?: Reactive<string> // not part of the DOM?
     }
 
     interface HTMLStyleElementProps extends HTMLElementProps {
-        media?: string
+        media?: Reactive<string>
         // sheet from the LinkStyle interface?
     }
 
     interface HTMLOListElementProps extends HTMLElementProps {
-        reversed?: boolean
-        start?: number
-        type?: "1" | "a" | "A" | "i" | "I"
+        reversed?: Reactive<boolean>
+        start?: Reactive<number>
+        type?: Reactive<"1" | "a" | "A" | "i" | "I">
     }
 
     interface HTMLLIElementProps extends HTMLElementProps {
-        value?: number
+        value?: Reactive<number>
     }
 
     interface HTMLAnchorElementProps extends HTMLElementProps {
-        href?: string
-        target?: string
-        download?: string // any?
-        ping?: string
-        rel?: string
-        hrefLang?: string
-        type?: string
-        text?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
+        href?: Reactive<string>
+        target?: Reactive<string>
+        download?: Reactive<string> // any?
+        ping?: Reactive<string>
+        rel?: Reactive<string>
+        hrefLang?: Reactive<string>
+        type?: Reactive<string>
+        text?: Reactive<string>
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
     }
 
     interface HTMLQuoteElementProps extends HTMLElementProps {
-        quote?: string
+        quote?: Reactive<string>
     }
 
     interface HTMLDataElementProps extends HTMLElementProps {
-        value?: string
+        value?: Reactive<string>
     }
 
     interface HTMLTimeElementProps extends HTMLElementProps {
-        dateTime?: string
+        dateTime?: Reactive<string>
     }
 
     interface HTMLModElementProps extends HTMLElementProps {
-        cite?: string
-        dateTime?: string
+        cite?: Reactive<string>
+        dateTime?: Reactive<string>
     }
 
     interface HTMLSourceElementProps extends HTMLElementProps {
-        src?: string
-        type?: string
-        srcset?: string
-        sizes?: string
-        media?: string
-        width?: number
-        height?: number
+        src?: Reactive<string>
+        type?: Reactive<string>
+        srcset?: Reactive<string>
+        sizes?: Reactive<string>
+        media?: Reactive<string>
+        width?: Reactive<number>
+        height?: Reactive<number>
     }
 
     interface HTMLImageElementProps extends HTMLElementProps {
-        alt?: string
-        src?: string
-        srcset?: string
-        sizes?: string
-        crossOrigin?: "anonymous" | "use-credentials" | ""
-        useMap?: string
-        isMap?: boolean
-        width?: number | string
-        height?: number | string
+        alt?: Reactive<string>
+        src?: Reactive<string>
+        srcset?: Reactive<string>
+        sizes?: Reactive<string>
+        crossOrigin?: Reactive<"anonymous" | "use-credentials" | "">
+        useMap?: Reactive<string>
+        isMap?: Reactive<boolean>
+        width?: Reactive<number | string>
+        height?: Reactive<number | string>
         // naturalWidth?: number
         // naturalHeight?: number
         // complete?: boolean
         // currentSrc?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
-        decoding?: "async" | "auto" | "sync"
-        loading?: "lazy" | "eager"
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
+        decoding?: Reactive<"async" | "auto" | "sync">
+        loading?: Reactive<"lazy" | "eager">
     }
 
     interface HTMLIFrameElementProps extends HTMLElementProps {
-        src?: string
-        srcdoc?: string
-        name?: string
+        src?: Reactive<string>
+        srcdoc?: Reactive<string>
+        name?: Reactive<string>
         // sandbox
-        allow?: string
-        allowFullscreen?: boolean
-        width?: string
-        height?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
-        loading?: string
+        allow?: Reactive<string>
+        allowFullscreen?: Reactive<boolean>
+        width?: Reactive<string>
+        height?: Reactive<string>
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
+        loading?: Reactive<string>
     }
 
     interface HTMLEmbedElementProps extends HTMLElementProps {
-        src?: string
-        type?: string
-        width?: string
-        height?: string
+        src?: Reactive<string>
+        type?: Reactive<string>
+        width?: Reactive<string>
+        height?: Reactive<string>
     }
 
     interface HTMLObjectElementProps extends HTMLElementProps {
-        data?: string
-        type?: string
-        name?: string
+        data?: Reactive<string>
+        type?: Reactive<string>
+        name?: Reactive<string>
         // form
-        width?: string
-        height?: string
+        width?: Reactive<string>
+        height?: Reactive<string>
     }
 
     interface HTMLParamElementProps extends HTMLElementProps {
-        name?: string
-        value?: string
+        name?: Reactive<string>
+        value?: Reactive<string>
     }
 
     interface HTMLMediaElementProps extends HTMLElementProps {
-        src?: string
+        src?: Reactive<string>
         // srcObject
-        crossOrigin?: string
-        preload?: string
-        currentTime?: number
-        autoplay?: boolean
-        loop?: boolean
-        volume?: number
-        muted?: boolean
+        crossOrigin?: Reactive<string>
+        preload?: Reactive<string>
+        currentTime?: Reactive<number>
+        autoplay?: Reactive<boolean>
+        loop?: Reactive<boolean>
+        volume?: Reactive<number>
+        muted?: Reactive<boolean>
     }
 
     interface HTMLVideoElementProps extends HTMLMediaElementProps {
-        width?: number
-        height?: number
-        poster?: string
-        playsInline?: boolean
+        width?: Reactive<number>
+        height?: Reactive<number>
+        poster?: Reactive<string>
+        playsInline?: Reactive<boolean>
     }
 
     interface HTMLTrackElementProps extends HTMLElementProps {
-        kind?: string
-        src?: string
-        srclang?: string
-        label?: string
-        default?: boolean
+        kind?: Reactive<string>
+        src?: Reactive<string>
+        srclang?: Reactive<string>
+        label?: Reactive<string>
+        default?: Reactive<boolean>
     }
 
     interface HTMLMapElementProps extends HTMLElementProps {
-        name?: string
+        name?: Reactive<string>
     }
 
     interface HTMLAreaElementProps extends HTMLElementProps {
-        alt?: string
-        coords?: string
-        shape?: string
-        target?: string
-        download?: string
-        ping?: string
-        rel?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
+        alt?: Reactive<string>
+        coords?: Reactive<string>
+        shape?: Reactive<string>
+        target?: Reactive<string>
+        download?: Reactive<string>
+        ping?: Reactive<string>
+        rel?: Reactive<string>
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
     }
 
     interface HTMLTableColElementProps extends HTMLElementProps {
-        span?: number
+        span?: Reactive<number>
     }
 
     interface HTMLTableCellElementProps extends HTMLElementProps {
-        colspan?: number
-        rowspan?: number
-        headers?: string
-        scope?: string
-        abbr?: string
+        colspan?: Reactive<number>
+        rowspan?: Reactive<number>
+        headers?: Reactive<string>
+        scope?: Reactive<string>
+        abbr?: Reactive<string>
     }
 
     interface HTMLFormElementProps extends HTMLElementProps {
-        acceptCharset?: string
+        acceptCharset?: Reactive<string>
         action?: string
-        autocomplete?: string
-        enctype?: string
-        encoding?: string
-        method?: string
-        name?: string
-        noValidate?: boolean
-        target?: string
-        rel?: string
+        autocomplete?: Reactive<string>
+        enctype?: Reactive<string>
+        encoding?: Reactive<string>
+        method?: Reactive<string>
+        name?: Reactive<string>
+        noValidate?: Reactive<boolean>
+        target?: Reactive<string>
+        rel?: Reactive<string>
     }
 
     export interface HTMLLabelElementProps extends HTMLElementProps {
@@ -1100,40 +1100,40 @@ export namespace JSX {
     }
 
     interface HTMLInputElementProps extends HTMLElementProps {
-        accept?: string
-        alt?: string
-        autocomplete?: string
-        defaultChecked?: boolean
-        checked?: boolean
-        dirName?: string
-        disabled?: boolean // files
-        formAction?: string
-        formEnctype?: string
-        formMethod?: string
-        formTarget?: string
-        height?: number
-        indeterminate?: boolean
-        max?: string
-        maxLength?: string
-        min?: string
-        minLength?: string
-        multiple?: boolean
-        name?: string
-        pattern?: string
-        placeholder?: string
-        readOnly?: boolean
-        required?: boolean
-        size?: number
-        src?: string
-        step?: string
-        type?: "button" | "checkbox" | "image" | "radio" | "color" | "date" | "datetime" | "datetime-local" | "email" | "file"
+        accept?: Reactive<string>
+        alt?: Reactive<string>
+        autocomplete?: Reactive<string>
+        defaultChecked?: Reactive<boolean>
+        checked?: Reactive<boolean>
+        dirName?: Reactive<string>
+        disabled?: Reactive<boolean> // files
+        formAction?: Reactive<string>
+        formEnctype?: Reactive<string>
+        formMethod?: Reactive<string>
+        formTarget?: Reactive<string>
+        height?: Reactive<number>
+        indeterminate?: Reactive<boolean>
+        max?: Reactive<string>
+        maxLength?: Reactive<string>
+        min?: Reactive<string>
+        minLength?: Reactive<string>
+        multiple?: Reactive<boolean>
+        name?: Reactive<string>
+        pattern?: Reactive<string>
+        placeholder?: Reactive<string>
+        readOnly?: Reactive<boolean>
+        required?: Reactive<boolean>
+        size?: Reactive<number>
+        src?: Reactive<string>
+        step?: Reactive<string>
+        type?: Reactive<"button" | "checkbox" | "image" | "radio" | "color" | "date" | "datetime" | "datetime-local" | "email" | "file">
         | "hidden" | "month" | "number" | "password" | "range" | "research" | "search" | "submit" | "tel" | "text" | "url"
         | "week"
-        defaultValue?: string
-        value?: string
+        defaultValue?: Reactive<string>
+        value?: Reactive<string>
         // valueAsDate
         // valueAsNumber
-        width?: number
+        width?: Reactive<number>
         // stepUp
         // stepDown
         // selectionStart
@@ -1142,215 +1142,215 @@ export namespace JSX {
     }
 
     interface HTMLOptGroupElementProps extends HTMLElementProps {
-        disabled?: boolean
-        label?: string
+        disabled?: Reactive<boolean>
+        label?: Reactive<string>
     }
 
     interface HTMLOptionElementProps extends HTMLElementProps {
-        disabled?: boolean
-        label?: string
-        defaultSelected?: boolean
-        selected?: boolean
-        value?: string
-        text?: string
+        disabled?: Reactive<boolean>
+        label?: Reactive<string>
+        defaultSelected?: Reactive<boolean>
+        selected?: Reactive<boolean>
+        value?: Reactive<string>
+        text?: Reactive<string>
     }
 
     interface HTMLTextAreaElementProps extends HTMLElementProps {
-        autocomplete?: string
-        cols?: number
-        dirName?: string
-        disabled?: boolean
-        maxLength?: number
-        minLength?: number
-        name?: string
-        placeholder?: string
-        readonly?: boolean
-        required?: boolean
-        rows?: number
-        wrap?: string
-        defaultValue?: string
-        value?: string
-        selectionStart?: number
-        selectionEnd?: number
-        selectionDirection?: string
+        autocomplete?: Reactive<string>
+        cols?: Reactive<number>
+        dirName?: Reactive<string>
+        disabled?: Reactive<boolean>
+        maxLength?: Reactive<number>
+        minLength?: Reactive<number>
+        name?: Reactive<string>
+        placeholder?: Reactive<string>
+        readonly?: Reactive<boolean>
+        required?: Reactive<boolean>
+        rows?: Reactive<number>
+        wrap?: Reactive<string>
+        defaultValue?: Reactive<string>
+        value?: Reactive<string>
+        selectionStart?: Reactive<number>
+        selectionEnd?: Reactive<number>
+        selectionDirection?: Reactive<string>
     }
 
     interface HTMLOutputElementProps extends HTMLElementProps {
-        name?: string
-        defaultValue?: string
-        value?: string
-        willValidate?: boolean
+        name?: Reactive<string>
+        defaultValue?: Reactive<string>
+        value?: Reactive<string>
+        willValidate?: Reactive<boolean>
         // validity
-        validationMessage?: string
+        validationMessage?: Reactive<string>
     }
 
     interface HTMLProgressElementProps extends HTMLElementProps {
-        value?: number
-        max?: number
+        value?: Reactive<number>
+        max?: Reactive<number>
     }
 
     interface HTMLMeterElementProps extends HTMLElementProps {
-        value?: number
-        min?: number
-        max?: number
-        low?: number
-        high?: number
-        optimum?: number
+        value?: Reactive<number>
+        min?: Reactive<number>
+        max?: Reactive<number>
+        low?: Reactive<number>
+        high?: Reactive<number>
+        optimum?: Reactive<number>
     }
 
     interface HTMLFieldSetElementProps extends HTMLElementProps {
-        disabled?: number
-        name?: string
+        disabled?: Reactive<number>
+        name?: Reactive<string>
     }
 
     interface HTMLButtonElementProps extends HTMLElementProps {
-        disabled?: boolean
-        formAction?: string
-        formEnctype?: string
-        formMethod?: string
-        formNoValidate?: boolean
-        formTarget?: string
-        name?: string
-        type?: "submit" | "reset" | "button"
-        value?: string
+        disabled?: Reactive<boolean>
+        formAction?: Reactive<string>
+        formEnctype?: Reactive<string>
+        formMethod?: Reactive<string>
+        formNoValidate?: Reactive<boolean>
+        formTarget?: Reactive<string>
+        name?: Reactive<string>
+        type?: Reactive<"submit" | "reset" | "button">
+        value?: Reactive<string>
     }
 
     interface HTMLSelectElementProps extends HTMLElementProps {
-        autocomplete?: boolean
-        disabled?: boolean
-        multiple?: boolean
-        name?: string
-        required?: boolean
-        size?: number
-        length?: number
-        selectedIndex?: number
-        value?: string
+        autocomplete?: Reactive<boolean>
+        disabled?: Reactive<boolean>
+        multiple?: Reactive<boolean>
+        name?: Reactive<string>
+        required?: Reactive<boolean>
+        size?: Reactive<number>
+        length?: Reactive<number>
+        selectedIndex?: Reactive<number>
+        value?: Reactive<string>
     }
 
     interface HTMLDetailsElementProps extends HTMLElementProps {
-        open?: boolean
+        open?: Reactive<boolean>
     }
 
     interface HTMLDialogElementProps extends HTMLElementProps {
-        open?: boolean
-        returnValue?: string
+        open?: Reactive<boolean>
+        returnValue?: Reactive<string>
     }
 
     interface HTMLScriptElementProps extends HTMLElementProps {
-        src?: string
-        type?: string
-        noModule?: boolean
-        async?: boolean
-        defer?: boolean
-        crossOrigin?: string
-        text?: string
-        integrity?: string
-        referrerPolicy?: HTMLAttributeReferrerPolicy
+        src?: Reactive<string>
+        type?: Reactive<string>
+        noModule?: Reactive<boolean>
+        async?: Reactive<boolean>
+        defer?: Reactive<boolean>
+        crossOrigin?: Reactive<string>
+        text?: Reactive<string>
+        integrity?: Reactive<string>
+        referrerPolicy?: Reactive<HTMLAttributeReferrerPolicy>
     }
 
     interface HTMLSlotElementProps extends HTMLElementProps {
-        name?: string
+        name?: Reactive<string>
     }
 
     interface HTMLCanvasElementProps extends HTMLElementProps {
-        width?: string | number
-        height?: string | number
+        width?: Reactive<string | number>
+        height?: Reactive<string | number>
     }
 
     interface SVGElementProps extends ElementProps, GlobalEventHandlerProps {
         style?: string | CSSProperties
-        tabIndex?: number
-        cursor?: string
+        tabIndex?: Reactive<number>
+        cursor?: Reactive<string>
     }
 
     interface SVGGraphicsElementProps extends SVGElementProps {
-        transform?: string
-        mask?: string
+        transform?: Reactive<string>
+        mask?: Reactive<string>
         // fill properties
-        fill?: string
-        fillOpacity?: string | number
-        fillRule?: "nonzero" | "evenodd"
+        fill?: Reactive<string>
+        fillOpacity?: Reactive<string | number>
+        fillRule?: Reactive<"nonzero" | "evenodd">
         // stroke properties
-        stroke?: string | number
-        strokeOpacity?: string | number
-        strokeWidth?: string | number // length percentage
-        strokeLinecap?: "butt" | "round" | "square"
-        strokeLinejoin?: "miter" | "miter-clip" | "round" | "bevel" | "arcs"
-        strokeMiterlimit?: string | number
-        strokeDasharray?: string
-        strokeDashoffset?: string // length percentage
+        stroke?: Reactive<string | number>
+        strokeOpacity?: Reactive<string | number>
+        strokeWidth?: Reactive<string | number> // length percentage
+        strokeLinecap?: Reactive<"butt" | "round" | "square">
+        strokeLinejoin?: Reactive<"miter" | "miter-clip" | "round" | "bevel" | "arcs">
+        strokeMiterlimit?: Reactive<string | number>
+        strokeDasharray?: Reactive<string>
+        strokeDashoffset?: Reactive<string> // length percentage
     }
 
     interface SVGGeometryElementProps extends SVGGraphicsElementProps {
-        pathLength?: string | number
+        pathLength?: Reactive<string | number>
     }
 
     interface SVGLineElementProps extends SVGGeometryElementProps {
-        x1: string | number
-        y1: string | number
-        x2: string | number
-        y2: string | number
+        x1: Reactive<string | number>
+        y1: Reactive<string | number>
+        x2: Reactive<string | number>
+        y2: Reactive<string | number>
     }
 
     interface SVGRectElementProps extends SVGGeometryElementProps {
-        x: string | number
-        y: string | number
-        width: string | number
-        height: string | number
-        rx?: string | number
-        ry?: string | number
+        x: Reactive<string | number>
+        y: Reactive<string | number>
+        width: Reactive<string | number>
+        height: Reactive<string | number>
+        rx?: Reactive<string | number>
+        ry?: Reactive<string | number>
     }
 
     interface SVGCircleElementProps extends SVGGeometryElementProps {
-        cx: string | number
-        cy: string | number
-        r: string | number
+        cx: Reactive<string | number>
+        cy: Reactive<string | number>
+        r: Reactive<string | number>
     }
 
     interface SVGPathElementProps extends SVGGeometryElementProps {
-        d: string
+        d: Reactive<string>
     }
 
     interface SVGTextContentElementProps extends SVGGraphicsElementProps {
     }
 
     interface SVGTextPositioningElementProps extends SVGTextContentElementProps {
-        x: string | number
-        y: string | number
+        x: Reactive<string | number>
+        y: Reactive<string | number>
     }
 
     interface SVGTextElementProps extends SVGTextPositioningElementProps {
     }
 
     interface SVGUseElementProps extends SVGGraphicsElementProps {
-        href?: string
-        x?: string | number
-        y?: string | number
-        width?: string | number
-        height?: string | number
+        href?: Reactive<string>
+        x?: Reactive<string | number>
+        y?: Reactive<string | number>
+        width?: Reactive<string | number>
+        height?: Reactive<string | number>
     }
 
     interface SVGGElementProps extends SVGGraphicsElementProps {
     }
 
     interface SVGForeignObjectElementProps extends SVGGraphicsElementProps {
-        x: string | number
-        y: string | number
-        width: string | number
-        height: string | number
-        pointerEvents?: string
-        display?: string
+        x: Reactive<string | number>
+        y: Reactive<string | number>
+        width: Reactive<string | number>
+        height: Reactive<string | number>
+        pointerEvents?: Reactive<string>
+        display?: Reactive<string>
     }
 
     interface SVGDefsElementProps extends SVGGraphicsElementProps {
     }
 
     interface SVGMaskElementProps extends SVGElementProps {
-        maskUnits?: "userSpaceOnUse" | "objectBoundingBox"
-        x?: string | number
-        y?: string | number
-        width?: string | number
-        height?: string | number
+        maskUnits?: Reactive<"userSpaceOnUse" | "objectBoundingBox">
+        x?: Reactive<string | number>
+        y?: Reactive<string | number>
+        width?: Reactive<string | number>
+        height?: Reactive<string | number>
     }
 
     export interface IntrinsicElements {

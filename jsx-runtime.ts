@@ -70,7 +70,7 @@ export namespace JSX {
 
     export interface ToadProps {
         ref?: Ref
-        children?: Element | undefined
+        children?: Element | (() => JSX.Element)
         classList?: { [k: string]: boolean | (() => boolean) | undefined } | undefined
         set?: Reference<any> // FIXME: we might be able to specify the exact type here
     }
@@ -837,7 +837,6 @@ export namespace JSX {
 
     // 3.2.2 Elements in the DOM
     export interface HTMLElementProps extends ElementProps, GlobalEventHandlerProps, AriaAttributes {
-        children?: any
         // metadata attributes
         title?: string | (() => string)
         lang?: string

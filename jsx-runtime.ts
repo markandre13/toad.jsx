@@ -3012,6 +3012,23 @@ export function jsxs<P extends ParamBase>(
     return tag
 }
 
+const unitlessStyleProperties = new Set([
+    "animation-iteration-count", "aspect-ratio", "border-image-outset", "border-image-slice", "border-image-width",
+    "box-flex", "box-flex-group", "box-ordinal-group", "column-count", "columns", "flex", "flex-grow",
+    "flex-positive", "flex-shrink", "flex-negative", "flex-order", "font-weight", "grid-area", "grid-column",
+    "grid-column-end", "grid-column-span", "grid-column-start", "grid-row", "grid-row-end", "grid-row-span",
+    "grid-row-start", "fill-opacity", "flood-opacity", "line-clamp", "line-height", "opacity", "order",
+    "orphans", "scale", "stop-opacity", "stroke-dasharray", "stroke-dashoffset", "stroke-miterlimit",
+    "stroke-opacity", "stroke-width", "tab-size", "widows", "z-index", "zoom"
+])
+
+function styleValue(name: string, value: unknown): string {
+    if (typeof value === "number" && !unitlessStyleProperties.has(name) && !name.startsWith("--")) {
+        return `${value}px`
+    }
+    return `${value}`
+}
+
 export function setInitialProperties<P extends ParamBase>(element: HTMLElement | SVGElement, props?: P, namespaceName?: string) {
     if (props === null || props === undefined) return
     for (let [key, value] of Object.entries(props)) {
@@ -3061,14 +3078,11 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                         const name = skey.replace(regex, (upperCase) => "-" + upperCase.toLowerCase())
                         if (typeof svalue === "function") {
                             effect(() => {
-                                element.style.setProperty(name, `${(svalue as Function)()}`)
+                                element.style.setProperty(name, styleValue(name, (svalue as Function)()))
                             })
                             continue
                         }
-                        if (typeof svalue === "number") {
-                            svalue = `${svalue}`
-                        }
-                        element.style.setProperty(name, svalue as string)
+                        element.style.setProperty(name, styleValue(name, svalue))
                     }
                 }
                 break

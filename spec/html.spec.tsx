@@ -67,18 +67,18 @@ describe("reactivity", () => {
     it("style", () => {
         let color = "red"
         const dom0 = render(
-            <div style={{ color: () => color, fontSize: "12px" }} />
+            <div style={{ color: () => color, fontSize: 12, opacity: 0.5 }} />
         )
 
         expect(dom0.innerHTML).toBe(render(
-            `<div style="color: red; font-size: 12px;" />`
+            `<div style="color: red; font-size: 12px; opacity: 0.5;" />`
         ).innerHTML)
 
         color = "blue"
         again()
 
         expect(dom0.innerHTML).toBe(render(
-            `<div style="color: blue; font-size: 12px;" />`
+            `<div style="color: blue; font-size: 12px; opacity: 0.5;" />`
         ).innerHTML)
     })
 })

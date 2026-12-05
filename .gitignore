@@ -3,6 +3,7 @@ jsx-runtime.js
 jsx-runtime.js.map
 node_modules
 coverage
+.vitest
 .DS_Store
 *~
 src/**/*.js

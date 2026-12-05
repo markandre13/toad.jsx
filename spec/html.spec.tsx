@@ -1,20 +1,76 @@
 import { describe, expect, it } from "vitest"
-import { replaceChildren } from "../jsx-runtime"
+import { replaceChildren, setEffectHandler, type JSX } from "../jsx-runtime"
+
+let again: () => void
+
+function effectHandler(fn: (prev?: any) => any, init?: any) {
+    again = () => fn(init)
+    again()
+}
+setEffectHandler(effectHandler)
 
 describe("HTML", () => {
     it("div", () => {
-        const dom0 = document.createElement("div")
-        replaceChildren(dom0, <div title="Hi">Hello</div>)
-        const dom1 = document.createElement("div")
-        dom1.innerHTML = `<div title="Hi">Hello</div>`
-        expect(dom0.innerHTML).toBe(dom1.innerHTML)
+        expect(render(
+            <div title="Hi">Hello</div>
+        ).innerHTML).toBe(render(
+            `<div title="Hi">Hello</div>`
+        ).innerHTML)
     })
 
     it("h4", () => {
-        const dom0 = document.createElement("div")
-        replaceChildren(dom0, <h4>Hello</h4>)
-        const dom1 = document.createElement("div")
-        dom1.innerHTML = `<h4>Hello</h4>`
-        expect(dom0.innerHTML).toBe(dom1.innerHTML)
+        expect(render(
+            <h4 title="Hi">Hello</h4>
+        ).innerHTML).toBe(render(
+            `<h4 title="Hi">Hello</h4>`
+        ).innerHTML)
     })
 })
+
+describe("reactivity", () => {
+    it("title", () => {
+        let value = "Hi"
+        const dom0 = render(
+            <div title={() => value} />
+        )
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div title="${value}" />`
+        ).innerHTML)
+
+        value = "Yoo"
+        again()
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div title="${value}" />`
+        ).innerHTML)
+    })
+
+    it("classList", () => {
+        let active = true
+        const dom0 = render(
+            <div classList={{ active: () => active, static: true, hidden: false }} />
+        )
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div class="active static" />`
+        ).innerHTML)
+
+        active = false
+        again()
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div class="static" />`
+        ).innerHTML)
+    })
+})
+
+function render(jsx: JSX.Element) {
+    const dom = document.createElement("div")
+    if (typeof jsx === "string") {
+        dom.innerHTML = jsx
+    } else {
+        replaceChildren(dom, jsx)
+    }
+    return dom
+}

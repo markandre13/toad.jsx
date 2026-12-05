@@ -36,6 +36,22 @@ export function effect<T>(fn: (prev?: T) => T, init?: T): void {
     }
 }
 
+let scopeHandler: (<T>(fn: () => T) => [T, () => void]) | undefined
+export function setScopeHandler(fn: <T>(fn: () => T) => [T, () => void]) {
+    scopeHandler = fn
+}
+
+/**
+ * run fn and return its result together with a function which disposes the
+ * effects created while fn was running.
+ */
+export function scope<T>(fn: () => T): [T, () => void] {
+    if (scopeHandler) {
+        return scopeHandler(fn)
+    }
+    return [fn(), () => {}]
+}
+
 export namespace JSX {
     // solid/dom-expressions/
     export interface ArrayElement extends Array<Element> { }
@@ -3109,11 +3125,15 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
     if (props.children !== undefined) {
         const children = props.children as Array<any>
         if (children.length === 1 && typeof children[0] === "function") {
-            const fn = children[0] as Function
+            const fn = children[0] as () => any
             let memo: any
+            let disposeContent: (() => void) | undefined
             effect(() => {
-                let value = fn()
+                const [result, disposeResult] = scope(fn)
+                let value = result
                 if (value !== memo) {
+                    disposeContent?.()
+                    disposeContent = disposeResult
                     memo = value
                     if (typeof value === "number" || typeof value === "bigint" || typeof value === "boolean") {
                         value = value.toString()
@@ -3122,6 +3142,8 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                         value = document.createTextNode(value)
                     }
                     replaceChildren(element, value)
+                } else {
+                    disposeResult()
                 }
             })
         } else {

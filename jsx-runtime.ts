@@ -87,7 +87,8 @@ export namespace JSX {
     // }
 
     // for the time being, we allow both
-    export type CSSProperties = csstype.Properties<string | number> | csstype.PropertiesHyphen
+    type ReactiveProperties<T> = { [K in keyof T]: T[K] | (() => T[K]) }
+    export type CSSProperties = ReactiveProperties<csstype.Properties<string | number>> | ReactiveProperties<csstype.PropertiesHyphen>
 
     // copy'n pasted Aria definitions from DefinitelyTyped/types/react/index.d.ts
 
@@ -3057,11 +3058,17 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 } else {
                     for (let [skey, svalue] of Object.entries(value)) {
                         const regex = /[A-Z]/g
-                        skey = skey.replace(regex, (upperCase) => "-" + upperCase.toLowerCase())
+                        const name = skey.replace(regex, (upperCase) => "-" + upperCase.toLowerCase())
+                        if (typeof svalue === "function") {
+                            effect(() => {
+                                element.style.setProperty(name, `${(svalue as Function)()}`)
+                            })
+                            continue
+                        }
                         if (typeof svalue === "number") {
                             svalue = `${svalue}`
                         }
-                        element.style.setProperty(skey, svalue as string)
+                        element.style.setProperty(name, svalue as string)
                     }
                 }
                 break

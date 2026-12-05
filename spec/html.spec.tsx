@@ -63,6 +63,24 @@ describe("reactivity", () => {
             `<div class="static" />`
         ).innerHTML)
     })
+
+    it("style", () => {
+        let color = "red"
+        const dom0 = render(
+            <div style={{ color: () => color, fontSize: "12px" }} />
+        )
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div style="color: red; font-size: 12px;" />`
+        ).innerHTML)
+
+        color = "blue"
+        again()
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div style="color: blue; font-size: 12px;" />`
+        ).innerHTML)
+    })
 })
 
 function render(jsx: JSX.Element) {

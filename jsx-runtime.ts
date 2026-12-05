@@ -1267,13 +1267,18 @@ export namespace JSX {
     interface SVGGraphicsElementProps extends SVGElementProps {
         transform?: string
         mask?: string
+        // fill properties
+        fill?: string
+        fillOpacity?: string | number
+        fillRule?: "nonzero" | "evenodd"
         // stroke properties
         stroke?: string | number
+        strokeOpacity?: string | number
         strokeWidth?: string | number // length percentage
         strokeLinecap?: "butt" | "round" | "square"
         strokeLinejoin?: "miter" | "miter-clip" | "round" | "bevel" | "arcs"
         strokeMiterlimit?: string | number
-        // strokeDasharray?:
+        strokeDasharray?: string
         strokeDashoffset?: string // length percentage
     }
 

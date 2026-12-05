@@ -64,6 +64,42 @@ describe("reactivity", () => {
         ).innerHTML)
     })
 
+    it("child text", () => {
+        let value = "Hi"
+        const dom0 = render(
+            <div>{() => value}</div>
+        )
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div>Hi</div>`
+        ).innerHTML)
+
+        value = "Yoo"
+        again()
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div>Yoo</div>`
+        ).innerHTML)
+    })
+
+    it("child element", () => {
+        let bold = true
+        const dom0 = render(
+            <div>{() => bold ? <b>Hi</b> : <i>Hi</i>}</div>
+        )
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div><b>Hi</b></div>`
+        ).innerHTML)
+
+        bold = false
+        again()
+
+        expect(dom0.innerHTML).toBe(render(
+            `<div><i>Hi</i></div>`
+        ).innerHTML)
+    })
+
     it("style", () => {
         let color = "red"
         const dom0 = render(

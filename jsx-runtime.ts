@@ -3137,7 +3137,7 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                     if (typeof value === "string") {
                         value = document.createTextNode(value)
                     }
-                    replaceChildren(element, fn())
+                    replaceChildren(element, value)
                 }
             })
         } else {

@@ -1286,6 +1286,67 @@ export namespace JSX {
         y2: string | number
     }
 
+    interface SVGRectElementProps extends SVGGeometryElementProps {
+        x: string | number
+        y: string | number
+        width: string | number
+        height: string | number
+        rx?: string | number
+        ry?: string | number
+    }
+
+    interface SVGCircleElementProps extends SVGGeometryElementProps {
+        cx: string | number
+        cy: string | number
+        r: string | number
+    }
+
+    interface SVGPathElementProps extends SVGGeometryElementProps {
+        d: string
+    }
+
+    interface SVGTextContentElementProps extends SVGGraphicsElementProps {
+    }
+
+    interface SVGTextPositioningElementProps extends SVGTextContentElementProps {
+        x: string | number
+        y: string | number
+    }
+
+    interface SVGTextElementProps extends SVGTextPositioningElementProps {
+    }
+
+    interface SVGUseElementProps extends SVGGraphicsElementProps {
+        href?: string
+        x?: string | number
+        y?: string | number
+        width?: string | number
+        height?: string | number
+    }
+
+    interface SVGGElementProps extends SVGGraphicsElementProps {
+    }
+
+    interface SVGForeignObjectElementProps extends SVGGraphicsElementProps {
+        x: string | number
+        y: string | number
+        width: string | number
+        height: string | number
+        pointerEvents?: string
+        display?: string
+    }
+
+    interface SVGDefsElementProps extends SVGGraphicsElementProps {
+    }
+
+    interface SVGMaskElementProps extends SVGElementProps {
+        maskUnits?: "userSpaceOnUse" | "objectBoundingBox"
+        x?: string | number
+        y?: string | number
+        width?: string | number
+        height?: string | number
+    }
+
     export interface IntrinsicElements {
         // 4.1 The document element
 
@@ -2803,124 +2864,35 @@ export namespace JSX {
          *
          * @see {@link }
          */
-        rect: {
-            ref?: Ref
-            mask?: string
-            x: string | number
-            y: string | number
-            width: string | number
-            height: string | number
-            rx?: string | number
-            ry?: string | number
-            stroke?: string
-            strokeWidth?: string | number
-            fill?: string
-            cursor?: string
-            class?: string
-            set?: Reference<any>
-            onmousedown?: (event: MouseEvent) => void
-            onmousemove?: (event: MouseEvent) => void
-            onmouseup?: (event: MouseEvent) => void
-            onmouseenter?: (event: MouseEvent) => void
-            onmouseleave?: (event: MouseEvent) => void
-            onmouseout?: (event: MouseEvent) => void
-            onmouseover?: (event: MouseEvent) => void
-        }
+        rect: SVGRectElementProps
 
         /**
          *
          * @see {@link }
          */
-        circle: {
-            ref?: Ref
-            cx: string | number
-            cy: string | number
-            r: string | number
-            stroke?: string
-            strokeWidth?: string | number
-            fill?: string
-            cursor?: string
-            class?: string
-            set?: Reference<any>
-        }
+        circle: SVGCircleElementProps
 
         /**
          *
          * @see {@link }
          */
-        text: {
-            ref?: Ref
-            children?: any
-            x: string | number
-            y: string | number
-            stroke?: string
-            strokeWidth?: string | number
-            fill?: string
-            cursor?: string
-            class?: string
-            set?: Reference<any>
-        }
+        text: SVGTextElementProps
 
         /**
          *
          * @see {@link }
          */
-        path: {
-            d: string
-            stroke?: string
-            strokeWidth?: string | number
-            fill?: string
-            cursor?: string
-            class?: string
-            set?: Reference<any>
-        }
+        path: SVGPathElementProps
 
-        use: {
-            style?: string | CSSProperties
-            href?: string
-            x?: string | number
-            y?: string | number
-            width?: string | number
-            height?: string | number
-        }
+        use: SVGUseElementProps
 
-        g: {
-            ref?: Ref
-            children?: any
-            transform?: string
-            stroke?: string
-            strokeWidth?: string | number
-            fill?: string
-            cursor?: string
-            class?: string
-        }
+        g: SVGGElementProps
 
-        foreignObject: {
-            ref?: Ref
-            children?: any
-            x: string | number
-            y: string | number
-            width: string | number
-            height: string | number
-            pointerEvents?: string
-            display?: string
-        }
+        foreignObject: SVGForeignObjectElementProps
 
-        defs: {
-            ref?: Ref
-            children?: any
-        }
+        defs: SVGDefsElementProps
 
-        mask: {
-            ref?: Ref
-            children?: any
-            id?: string
-            maskUnits?: "userSpaceOnUse" | "objectBoundingBox"
-            x?: string | number
-            y?: string | number
-            width?: string | number
-            height?: string | number
-        }
+        mask: SVGMaskElementProps
     }
 }
 

@@ -1256,7 +1256,35 @@ export namespace JSX {
         height?: string | number
     }
 
-    // export type Element = Element | Fragment
+    interface SVGElementProps extends ElementProps, GlobalEventHandlerProps {
+        style?: string | CSSProperties
+        tabIndex?: number
+        cursor?: string
+    }
+
+    interface SVGGraphicsElementProps extends SVGElementProps {
+        transform?: string
+        mask?: string
+        // stroke properties
+        stroke?: string | number
+        strokeWidth?: string | number // length percentage
+        strokeLinecap?: "butt" | "round" | "square"
+        strokeLinejoin?: "miter" | "miter-clip" | "round" | "bevel" | "arcs"
+        strokeMiterlimit?: string | number
+        // strokeDasharray?:
+        strokeDashoffset?: string // length percentage
+    }
+
+    interface SVGGeometryElementProps extends SVGGraphicsElementProps {
+        pathLength?: string | number
+    }
+
+    interface SVGLineElementProps extends SVGGeometryElementProps {
+        x1: string | number
+        y1: string | number
+        x2: string | number
+        y2: string | number
+    }
 
     export interface IntrinsicElements {
         // 4.1 The document element
@@ -2769,31 +2797,7 @@ export namespace JSX {
          *
          * @see {@link }
          */
-        line: {
-            ref?: Ref
-            // SVG 5.12.2
-            id?: string
-
-            // stroke properties
-            stroke?: string | number
-            strokeWidth?: string | number// length percentage
-            strokeLinecap?: "butt" | "round" | "square"
-            strokeLinejoin?: "miter" | "miter-clip" | "round" | "bevel" | "arcs"
-            strokeMiterlimit?: string | number
-            // strokeDasharray?:
-            strokeDashoffset?: string // length percentage
-
-            cursor?: string
-            class?: string
-
-            // line
-            x1: string | number
-            y1: string | number
-            x2: string | number
-            y2: string | number
-            // pathLength
-            set?: Reference<any>
-        }
+        line: SVGLineElementProps
 
         /**
          *
@@ -2801,6 +2805,7 @@ export namespace JSX {
          */
         rect: {
             ref?: Ref
+            mask?: string
             x: string | number
             y: string | number
             width: string | number
@@ -2888,6 +2893,33 @@ export namespace JSX {
             fill?: string
             cursor?: string
             class?: string
+        }
+
+        foreignObject: {
+            ref?: Ref
+            children?: any
+            x: string | number
+            y: string | number
+            width: string | number
+            height: string | number
+            pointerEvents?: string
+            display?: string
+        }
+
+        defs: {
+            ref?: Ref
+            children?: any
+        }
+
+        mask: {
+            ref?: Ref
+            children?: any
+            id?: string
+            maskUnits?: "userSpaceOnUse" | "objectBoundingBox"
+            x?: string | number
+            y?: string | number
+            width?: string | number
+            height?: string | number
         }
     }
 }
@@ -3001,6 +3033,9 @@ export function jsxs<P extends ParamBase>(
         case "text":
         case "use":
         case "g":
+        case "foreignObject":
+        case "defs":
+        case "mask":
             namespaceName = "http://www.w3.org/2000/svg"
             break
         default:

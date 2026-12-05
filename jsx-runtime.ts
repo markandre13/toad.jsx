@@ -74,7 +74,6 @@ export namespace JSX {
         ref?: Ref
         children?: Reactive<Element>
         classList?: { [k: string]: Reactive<boolean> | undefined } | undefined
-        set?: Reference<any> // FIXME: we might be able to specify the exact type here
     }
 
     // use csstype's nice CSS definitons and comments for VSCode's Intellisense
@@ -2903,41 +2902,6 @@ export namespace JSX {
     }
 }
 
-export class Reference<T> {
-    object: Object
-    attribute: string
-    constructor(object: Object, attribute: keyof T) {
-        this.object = object
-        this.attribute = attribute.toString()
-    }
-
-    get(): any {
-        return (this.object as any)[this.attribute]
-    }
-    set(value: any) {
-        Object.defineProperty(this.object, this.attribute, { value: value, writable: true })
-    }
-
-    toString(): string {
-        return `${(this.object as any)[this.attribute]}`
-    }
-    fromString(value: string) {
-        const type = typeof (this.object as any)[this.attribute]
-        let outValue
-        switch (type) {
-            case "string":
-                outValue = value
-                break
-            case "number":
-                outValue = Number.parseFloat(value)
-                break
-            default:
-                throw Error(`Reference.fromString() isn't yet supported for type ${type}`)
-        }
-        Object.defineProperty(this.object, this.attribute, { value: outValue, writable: true })
-    }
-}
-
 /**
  * return an object to write a reference to
  *
@@ -2950,14 +2914,6 @@ export class Reference<T> {
  */
 export function makeRef<T = HTMLElement | SVGElement>(): JSX.Ref<T> {
     return { current: null as any }
-}
-
-export function ref<T extends Object>(object: T, attribute: keyof T): Reference<T> {
-    return new Reference<T>(object, attribute)
-}
-
-export function refs<T extends Object>(object: T, ...attributes: (keyof T)[]): Reference<T>[] {
-    return attributes.map((a) => new Reference<T>(object, a))
 }
 
 export class Fragment extends Array<Element | Text> {
@@ -3109,9 +3065,6 @@ export function setInitialProperties<P extends ParamBase>(element: HTMLElement |
                 break
             case "htmlfor":
                 element.setAttribute("for", `${value}`)
-                break
-            case "set":
-                Object.defineProperty(props.set!.object, props.set!.attribute, { value: element, writable: true })
                 break
             default:
                 if (key.substring(0, 2) === "on") {

@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Reactive, CSSProperties, ElementProps, GlobalEventHandlerProps } from "./jsx-types.js"
-import type { AriaAttributes, AriaRole } from "./jsx-aria.js"
+import type { Reactive, CSSProperties, ElementProps, GlobalEventHandlerProps } from "./types.js"
+import type { AriaAttributes, AriaRole } from "./aria.js"
 
 export type HTMLAttributeReferrerPolicy =
     | ""

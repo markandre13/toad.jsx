@@ -5,12 +5,12 @@
     "author": "Mark-André Hopf <mhopf@mark13.org>",
     "license": "AGPL-3.0",
     "type": "module",
-    "module": "dist/jsx-runtime.js",
-    "types": "dist/jsx-runtime.d.ts",
+    "module": "dist/runtime.js",
+    "types": "dist/runtime.d.ts",
     "exports": {
-        ".": "./dist/jsx-runtime.js",
-        "./jsx-runtime": "./dist/jsx-runtime.js",
-        "./jsx-dev-runtime": "./dist/jsx-runtime.js",
+        ".": "./dist/runtime.js",
+        "./jsx-runtime": "./dist/runtime.js",
+        "./jsx-dev-runtime": "./dist/runtime.js",
         "./dist/**/*": "./dist/**/*"
     },
     "files": [

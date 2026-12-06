@@ -16,9 +16,9 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type * as Types from "./jsx-types.js"
-import type * as HTML from "./jsx-html.js"
-import type * as SVG from "./jsx-svg.js"
+import type * as Types from "./types.js"
+import type * as HTML from "./html.js"
+import type * as SVG from "./svg.js"
 
 // TODO:
 // all the reactivity stuff is in toad.js. but to implement this file it is needed.

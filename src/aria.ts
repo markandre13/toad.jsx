@@ -16,7 +16,7 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Reactive } from "./jsx-types.js"
+import type { Reactive } from "./types.js"
 
 // copy'n pasted Aria definitions from DefinitelyTyped/types/react/index.d.ts
 

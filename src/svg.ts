@@ -16,8 +16,8 @@
  *  along with this program.  If not, see <https://www.gnu.org/licenses/>.
  */
 
-import type { Reactive, CSSProperties, ElementProps, GlobalEventHandlerProps } from "./jsx-types.js"
-import type { HTMLElementProps } from "./jsx-html.js"
+import type { Reactive, CSSProperties, ElementProps, GlobalEventHandlerProps } from "./types.js"
+import type { HTMLElementProps } from "./html.js"
 
 export type SVGPreserveAspectRatioAlign =
     | "none"

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { replaceChildren, setEffectHandler, type JSX } from "../src/jsx-runtime"
+import { replaceChildren, setEffectHandler, type JSX } from "toad.jsx/jsx-runtime"
 
 let again: () => void
 

@@ -5,20 +5,17 @@
     "author": "Mark-André Hopf <mhopf@mark13.org>",
     "license": "AGPL-3.0",
     "type": "module",
-    "module": "jsx-runtime.js",
-    "types": "jsx-runtime.d.ts",
+    "module": "src/jsx-runtime.js",
+    "types": "src/jsx-runtime.d.ts",
     "exports": {
-        ".": "./jsx-runtime.js",
-        "./jsx-runtime": "./jsx-runtime.js",
-        "./jsx-dev-runtime": "./jsx-runtime.js",
+        ".": "./src/jsx-runtime.js",
+        "./jsx-runtime": "./src/jsx-runtime.js",
+        "./jsx-dev-runtime": "./src/jsx-runtime.js",
         "./src/**/*": "./src/**/*"
     },
     "files": [
         "README.md",
         "package.json",
-        "jsx-runtime.js",
-        "jsx-runtime.d.ts",
-        "jsx-runtime.js.map",
         "src/**/*.js",
         "src/**/*.js.map",
         "src/**/*.d.ts"

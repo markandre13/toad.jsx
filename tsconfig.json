@@ -30,7 +30,6 @@
         "sourceMap": true
     },
     "include": [
-        "jsx-runtime.ts",
         "spec",
         "src",
     ]

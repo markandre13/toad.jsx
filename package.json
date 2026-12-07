@@ -11,6 +11,10 @@
         ".": "./dist/runtime.js",
         "./jsx-runtime": "./dist/runtime.js",
         "./jsx-dev-runtime": "./dist/runtime.js",
+        "./*": {
+            "types": "./dist/*.d.ts",
+            "default": "./dist/*.js"
+        },
         "./dist/**/*": "./dist/**/*"
     },
     "files": [
